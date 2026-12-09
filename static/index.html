@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceScribe – Real-time Speech to Text</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="bg"></div>
+<header>
+  <div class="logo"><span class="dot"></span>VoiceScribe</div>
+  <div class="tag">Hindi · English · Hinglish — live transcription powered by Gemini</div>
+</header>
+
+<main>
+  <section class="card recorder">
+    <div class="row">
+      <h2>Live Transcription</h2>
+      <select id="lang" title="Language">
+        <option value="hi">🇮🇳 Hindi + English (Hinglish)</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="auto">🌐 Auto-detect</option>
+      </select>
+    </div>
+
+    <div class="stage">
+      <canvas id="viz" width="600" height="120"></canvas>
+      <button id="mic" aria-label="Start recording">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+      </button>
+      <div id="status" class="status">Tap the mic and start speaking</div>
+    </div>
+
+    <div class="live" id="live"><span class="ph">Your words will appear here in real time…</span></div>
+  </section>
+
+  <section class="card history">
+    <div class="row">
+      <h2>History</h2>
+      <button class="btn primary" id="newBtn">+ New</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <input id="search" class="search" placeholder="🔍  Search transcriptions…">
+    <div id="list" class="list"></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="dform">
+    <h3 id="dtitle">Edit transcription</h3>
+    <label>Title<input id="fTitle" required maxlength="200"></label>
+    <label>Text<textarea id="fText" rows="8" required></textarea></label>
+    <div class="actions">
+      <button type="button" class="btn" id="cancel">Cancel</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
